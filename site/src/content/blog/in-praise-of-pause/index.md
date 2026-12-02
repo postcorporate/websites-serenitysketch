@@ -1,6 +1,6 @@
 ---
 title: "In Praise of Pause"
-description: "I had built my identity on 80-hour work weeks and striving. Then a video game called Outer Wilds reminded me how to stop. What I made because of it: Serenity Sketch."
+description: "I had built my identity on 80-hour weeks and striving. Then a video game, Outer Wilds, reminded me how to stop. What I made because of it: Serenity Sketch."
 pubDate: 2026-09-21
 category: "Founder's Path"
 tags: ["letting go", "burnout", "outer wilds"]

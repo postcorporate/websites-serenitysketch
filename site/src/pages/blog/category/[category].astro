@@ -5,30 +5,34 @@ import PostList from '../../../components/PostList.astro';
 import {
   BLOG_CATEGORIES,
   CATEGORY_LEADS,
+  CATEGORY_META_DESCRIPTIONS,
   categorySlug,
   getPublishedPosts,
 } from '../../../lib/blog';
 import type { BlogCategory } from '../../../lib/blog';
 
+// Only categories with at least one published post get a page, so an empty
+// category never ships as a thin, unlinked page in the sitemap.
 export async function getStaticPaths() {
+  const allPosts = await getPublishedPosts();
   return BLOG_CATEGORIES.map((category) => ({
     params: { category: categorySlug(category) },
-    props: { category },
-  }));
+    props: { category, posts: allPosts.filter((post) => post.data.category === category) },
+  })).filter((path) => path.props.posts.length > 0);
 }
 
 interface Props {
   category: BlogCategory;
+  posts: Awaited<ReturnType<typeof getPublishedPosts>>;
 }
 
-const { category } = Astro.props;
+const { category, posts } = Astro.props;
 const lead = CATEGORY_LEADS[category];
-const posts = (await getPublishedPosts()).filter((post) => post.data.category === category);
 ---
 
 <BlogShell
   title={`${category} — ${game.name}`}
-  description={lead}
+  description={CATEGORY_META_DESCRIPTIONS[category]}
   canonical={`https://serenitysketch.com/blog/category/${categorySlug(category)}/`}
 >
   <main id="main">

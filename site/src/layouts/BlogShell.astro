@@ -40,6 +40,7 @@ const ogImageUrl = ogImage.startsWith('http')
   <meta property="og:description" content={description}>
   <meta property="og:image" content={ogImageUrl}>
   <meta property="og:type" content={ogType}>
+  {canonical && <meta property="og:url" content={canonical}>}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content={`app-id=${game.appStoreId}`}>
   <link rel="icon" type="image/png" href="/assets/images/path-sigils/sigil-path-of-initiation-black.png">

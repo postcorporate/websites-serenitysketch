@@ -1,6 +1,6 @@
 ---
 title: "More Than Entertainment"
-description: "WIP post: Gris, Her Story, and Pentiment never needed a win state to matter. On games with as much weight as anything you'd call art. Full post is still being written."
+description: "WIP post: Gris, Her Story, and Pentiment never needed a win state to matter. On games with as much weight as anything you'd call art."
 pubDate: 2026-09-15
 category: "Inspirations"
 tags: ["video games", "narrative games", "art games"]

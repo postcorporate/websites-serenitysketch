@@ -1,7 +1,7 @@
 ---
 title: "Liberate to Create"
 description: "'I'm not an artist' ... perfect, Serenity Sketch is made for you! An ancient practice of subtraction, to find permission to create again."
-metaTitle: "Liberate to Create: Creativity for People Who Think \"I'm Not an Artist\""
+metaTitle: "\"I'm Not an Artist\"? Liberate to Create"
 pubDate: 2026-09-29
 category: "Practice & Self-Care"
 tags: ["creativity", "self-judgment", "letting go", "apophatic practice"]
@@ -28,7 +28,7 @@ Still open:
 
 When I ask acquaintances to try *Serenity Sketch*, this is a response that I get way more than I expected. [^1] *Serenity Sketch* is indeed *kind of* about art...so I get why folks put it through that filter. But the main mechanic of the game - evaporating water painting - is wired to help *Let Go* of self-judgment.
 
-So when someone says "I'm not an artist," I'm all lined up: "Perfect," I respond. "You're exactly who I made this thing for!" Four years ago, when I was humming and hawing about leaving my stable finance career, [I felt the same way](https://serenitysketch.com/blog/in-praise-of-pause). I didn't identify as an artist, so I didn't try things that were "creative." 
+So when someone says "I'm not an artist," I'm all lined up: "Perfect," I respond. "You're exactly who I made this thing for!" Four years ago, when I was humming and hawing about leaving my stable finance career, [I felt the same way](https://serenitysketch.com/blog/in-praise-of-pause/). I didn't identify as an artist, so I didn't try things that were "creative." 
 
 <img class="inline-gif" src="/assets/images/but-why-360.gif" alt="A man, actor Ryan Reynolds, in surgical scrubs and a hairnet pulls down his mask, looking puzzled: but why?" width="360" height="201" loading="lazy" decoding="async" />
 

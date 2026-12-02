@@ -11,7 +11,7 @@ export interface Props {
 
 const {
   title = `${game.name} — Press Kit`,
-  description = `${game.tagline} Press kit for content creators and press.`,
+  description = `${game.tagline}. Press kit for content creators and press: trailer, screenshots, logos, fact sheet, and contact.`,
   ogImage = '/assets/images/hero1-1200x670.webp',
 } = Astro.props;
 
@@ -30,7 +30,7 @@ const sameAsLinks = [game.appStoreUrl, game.steamUrl, game.socialLinks?.itch, ga
   <meta property="og:description" content={description}>
   <meta property="og:image" content={`https://serenitysketch.com${ogImage}`}>
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://serenitysketch.com/presskit">
+  <meta property="og:url" content="https://serenitysketch.com/presskit/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://serenitysketch.com/presskit/">
   <meta name="apple-itunes-app" content={`app-id=${game.appStoreId}`}>

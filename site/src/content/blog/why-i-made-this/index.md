@@ -1,7 +1,7 @@
 ---
 title: "Why I made Serenity Sketch"
-metaTitle: "Why I Made It: Water Painting, Meditation & Self-Care"
-description: "Why I left finance to make Serenity Sketch: how a meditation retreat reopened my creativity, and why water painting on stone became a practice of letting go."
+metaTitle: "Why I Made It: Water Painting & Meditation"
+description: "Why I left finance to make Serenity Sketch: a meditation retreat reopened my creativity, and water painting on stone became a practice of letting go."
 category: Founder's Path
 pubDate: 2026-10-08
 heroImage: "./hero-why-i-made-this.webp"
