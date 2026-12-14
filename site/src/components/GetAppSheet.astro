@@ -80,14 +80,13 @@ const formCode = game.ipadLinkForm.code;
       return d === 'iphone' || d === 'android';
     }
 
+    // Signals go through the site's TelemetryDeck component (Telemetry.astro).
     function pushOpen() {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'get_app_open', device: device() });
+      if (window.serskTrack) window.serskTrack('Site Get App Opened', { device: device() });
     }
 
     function pushAction(action) {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'get_app_action', action: action, device: device() });
+      if (window.serskTrack) window.serskTrack('Site Get App Action', { action: String(action), device: device() });
     }
 
     function notifyValue() {

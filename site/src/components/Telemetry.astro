@@ -1,0 +1,73 @@
+---
+// Cookieless analytics for serenitysketch.com and the press kit (replaces Google Tag Manager).
+// Signals go to the game's own TelemetryDeck app, next to the game's and the web demo's, told apart
+// by buildChannel = "website". Nothing is stored in the browser (no cookies, no localStorage):
+// every page load gets a fresh random id, so there is no consent banner. The cost: no
+// "returning visitor" counts; a visit is a pageview with entry = "true".
+//
+// Signals:
+//   Site Pageview          path, host, entry (arrived from outside the site), referrerDomain, utm_*
+//   Site Outbound Click    linkDomain, linkUrl (App Store, Steam, itch, socials, ...)
+//   Site Newsletter Submit form (MailerLite form id); a submit, not a confirmed opt-in
+//   Site Get App Opened    device              (GetAppSheet, via window.serskTrack)
+//   Site Get App Action    action, device      (GetAppSheet, via window.serskTrack)
+//
+// The dev server sends nothing; add ?telemetry to the URL to test (sent in TelemetryDeck's test mode).
+---
+<script>
+  import TelemetryDeck from '@telemetrydeck/sdk';
+
+  const APP_ID = '0E07DFB7-35A1-4D96-9EE6-6AB895FBF974';
+  const SITE_HOSTS = /(^|\.)serenitysketch\.com$/;
+
+  const params = new URLSearchParams(location.search);
+  const SEND = !import.meta.env.DEV || params.has('telemetry');
+
+  const referrerHost = (() => {
+    try { return document.referrer ? new URL(document.referrer).hostname : ''; } catch { return ''; }
+  })();
+
+  const DEFAULTS: Record<string, string> = {
+    buildChannel: 'website',
+    host: location.hostname,
+    path: location.pathname,
+    ...Object.fromEntries(
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].flatMap((k) => (params.get(k) ? [[k, params.get(k)!]] : [])),
+    ),
+  };
+
+  let td: TelemetryDeck | null = null;
+  try {
+    // crypto.subtle (for hashing the id) only exists on https and localhost.
+    if (SEND && globalThis.crypto?.subtle) {
+      td = new TelemetryDeck({ appID: APP_ID, clientUser: crypto.randomUUID(), testMode: import.meta.env.DEV });
+    }
+  } catch {
+    td = null;
+  }
+
+  function track(type: string, payload: Record<string, string> = {}) {
+    if (import.meta.env.DEV) console.info('signal', type, payload);
+    td?.signal(type, { ...DEFAULTS, ...payload }).catch(() => {});
+  }
+  (window as any).serskTrack = track;
+
+  track('Site Pageview', {
+    entry: String(!SITE_HOSTS.test(referrerHost)),
+    referrerDomain: referrerHost || '(direct)',
+  });
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+    if (!a) return;
+    let url: URL;
+    try { url = new URL(a.href, location.href); } catch { return; }
+    if (!/^https?:$/.test(url.protocol) || SITE_HOSTS.test(url.hostname) || url.hostname === location.hostname) return;
+    track('Site Outbound Click', { linkDomain: url.hostname, linkUrl: url.origin + url.pathname });
+  }, { capture: true });
+
+  document.addEventListener('submit', (e) => {
+    const embed = (e.target as Element | null)?.closest?.('.ml-embedded') as HTMLElement | null;
+    if (embed) track('Site Newsletter Submit', { form: embed.dataset.form || '' });
+  }, { capture: true });
+</script>

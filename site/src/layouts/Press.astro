@@ -1,6 +1,5 @@
 ---
-import GtmHead from '../components/GtmHead.astro';
-import GtmBody from '../components/GtmBody.astro';
+import Telemetry from '../components/Telemetry.astro';
 import game from '../../../shared/game.json';
 
 export interface Props {
@@ -22,7 +21,7 @@ const sameAsLinks = [game.appStoreUrl, game.steamUrl, game.socialLinks?.itch, ga
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <GtmHead />
+  <Telemetry />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content={description}>
@@ -67,7 +66,6 @@ const sameAsLinks = [game.appStoreUrl, game.steamUrl, game.socialLinks?.itch, ga
   })} />
 </head>
 <body>
-  <GtmBody />
   <slot />
 </body>
 </html>

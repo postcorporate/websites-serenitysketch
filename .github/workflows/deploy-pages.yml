@@ -38,6 +38,32 @@ jobs:
         run: npm run build
         working-directory: site
 
+      # Web demo -> /play/. The demo source stays in its private repo; only the build reaches Pages.
+      # site/demo-version.txt pins the demo commit (full hash). How to update: see
+      # 4 - serenitysketch-web/AgentReference/web-demo-deploy.md in the private Marketing repo.
+      - name: Read pinned web demo commit
+        id: demo
+        run: echo "sha=$(tr -d '[:space:]' < site/demo-version.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out web demo (read-only deploy key)
+        uses: actions/checkout@v4
+        with:
+          repository: postcorporate/serenitysketch-web-demo
+          ref: ${{ steps.demo.outputs.sha }}
+          ssh-key: ${{ secrets.DEMO_DEPLOY_KEY }}
+          persist-credentials: false
+          path: _demo
+
+      - name: Build web demo
+        run: npm ci && npm run build
+        working-directory: _demo
+
+      - name: Put web demo in /play/
+        run: |
+          test -f _demo/dist/index.html
+          mkdir -p site/dist/play
+          cp -R _demo/dist/. site/dist/play/
+
       - uses: actions/configure-pages@v4
 
       - uses: actions/upload-pages-artifact@v3
