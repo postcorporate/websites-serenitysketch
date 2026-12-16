@@ -9,8 +9,7 @@
 //   Site Pageview          path, host, entry (arrived from outside the site), referrerDomain, utm_*
 //   Site Outbound Click    linkDomain, linkUrl (App Store, Steam, itch, socials, ...)
 //   Site Newsletter Submit form (MailerLite form id); a submit, not a confirmed opt-in
-//   Site Get App Opened    device              (GetAppSheet, via window.serskTrack)
-//   Site Get App Action    action, device      (GetAppSheet, via window.serskTrack)
+//   Site Play Click        from (entry/host query of the link: hero, blog, faq, press, nav), device
 //
 // The dev server sends nothing; add ?telemetry to the URL to test (sent in TelemetryDeck's test mode).
 ---
@@ -62,6 +61,13 @@
     if (!a) return;
     let url: URL;
     try { url = new URL(a.href, location.href); } catch { return; }
+    if (url.hostname === location.hostname && url.pathname.startsWith('/play')) {
+      track('Site Play Click', {
+        from: url.searchParams.get('entry') || url.searchParams.get('host') || 'nav',
+        device: document.documentElement.getAttribute('data-device') || '',
+      });
+      return;
+    }
     if (!/^https?:$/.test(url.protocol) || SITE_HOSTS.test(url.hostname) || url.hostname === location.hostname) return;
     track('Site Outbound Click', { linkDomain: url.hostname, linkUrl: url.origin + url.pathname });
   }, { capture: true });

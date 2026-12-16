@@ -13,26 +13,31 @@ interface Props {
   variant?: HeaderVariant;
   /** Opaque header for pages without a hero video (blog). */
   solid?: boolean;
+  /** Float over the hero until scrolled (home): brand hidden, light nav. */
+  overlay?: boolean;
 }
 
-const { variant = 'home', solid = false } = Astro.props;
+const { variant = 'home', solid = false, overlay = false } = Astro.props;
 
 const navByVariant: Record<HeaderVariant, NavLink[]> = {
   home: [
+    { href: '/play/', label: 'Play' },
     { href: '#trailer', label: 'Trailer' },
-    { href: '#about', label: 'About' },
+    { href: '#how', label: 'How it works' },
     { href: '#features', label: 'Features' },
     { href: '#signup', label: 'Sign up' },
     { href: '/presskit/', label: 'Press kit' },
     { href: '/blog/', label: 'Blog' },
   ],
   blog: [
-    { href: '/#about', label: 'About' },
+    { href: '/play/?entry=blog', label: 'Play' },
+    { href: '/#how', label: 'How it works' },
     { href: '/#signup', label: 'Sign up' },
     { href: game.appStoreUrl, label: 'Download', external: true },
     { href: '/presskit/', label: 'Press kit' },
   ],
   press: [
+    { href: '/play/?host=press', label: 'Play' },
     { href: '#trailer', label: 'Trailer' },
     { href: '#about', label: 'About' },
     { href: '#features', label: 'Features' },
@@ -46,7 +51,7 @@ const navByVariant: Record<HeaderVariant, NavLink[]> = {
 const links = navByVariant[variant];
 ---
 
-<header class:list={['site-header', solid && 'site-header--solid']}>
+<header class:list={['site-header', solid && 'site-header--solid', overlay && 'site-header--overlay']}>
   <div class="container nav-wrap">
     <a class="brand" href="/">
       <span class="brand-mark">

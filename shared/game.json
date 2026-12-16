@@ -13,7 +13,7 @@
   "developer": "Copper Coin",
   "studioUrl": "https://coppercoin.nl",
   "studioLocation": "Netherlands",
-  "platform": "iPad",
+  "platform": "iPhone and iPad",
   "platformNote": "Apple Pencil or Touch",
   "launch": "October 6, 2026",
   "price": "Free to start \u00b7 \u20ac4.99 / $4.99 to unlock",
@@ -23,9 +23,6 @@
   "pressContact": "josh@coppercoin.nl",
   "steamUrl": "https://store.steampowered.com/app/4148470/Serenity_Sketch/",
   "appStoreUrl": "https://apps.apple.com/app/apple-store/id6754323337?pt=128236696&ct=ipad-launch-website&mt=8",
-  "ipadLinkForm": {
-    "code": "ult4Tj"
-  },
   "trailerYoutubeId": "b32JXo8g6tw",
   "trailerYoutubeTitle": "Serenity Sketch \u2014 Teaser Trailer",
   "team": [

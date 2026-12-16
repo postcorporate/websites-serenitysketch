@@ -3,7 +3,6 @@ import Main from '../layouts/Main.astro';
 import PostList from '../components/PostList.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import GetAppSheet from '../components/GetAppSheet.astro';
 import game from '../../../shared/game.json';
 import { getPublishedPosts } from '../lib/blog';
 
@@ -28,29 +27,11 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
     })();
   </script>
   <style slot="head" is:inline>
-    html[data-device="iphone"] .hero-chip--store .app-store-badge,
-    html[data-device="android"] .hero-chip--store .app-store-badge,
-    html[data-device="desktop"] .hero-chip--store .app-store-badge {
-      display: none !important;
-    }
-    .get-app-open { display: none; }
-    html[data-device="iphone"] .get-app-open,
-    html[data-device="android"] .get-app-open,
-    html[data-device="desktop"] .get-app-open {
-      display: flex !important;
-    }
-    html[data-device="iphone"] .hero-chip--store,
-    html[data-device="android"] .hero-chip--store,
-    html[data-device="desktop"] .hero-chip--store {
-      background: rgba(255, 255, 255, 0.22);
-    }
-    html[data-device="iphone"] .hero-chip--store::after,
-    html[data-device="android"] .hero-chip--store::after,
-    html[data-device="desktop"] .hero-chip--store::after {
-      content: none !important;
-    }
-    .hero-store-note { display: none !important; }
-    html[data-device="ipad"] .hero-store-note { display: block !important; }
+    /* Hero CTA by device: iPhone/iPad get the App Store badge first and no browser demo;
+       Android gets the demo only; desktop gets both. */
+    html[data-device="iphone"] .hero-sand__play,
+    html[data-device="ipad"] .hero-sand__play { display: none !important; }
+    html[data-device="android"] .hero-sand__badge { display: none !important; }
   </style>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
@@ -133,7 +114,7 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
         "name": "What device do I need?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "An iPad, with Apple Pencil or your finger. We are exploring other platforms for future releases."
+          "text": "An iPhone or iPad, with your finger or Apple Pencil. No iPhone or iPad? You can paint the first Practice, the Beach, in your web browser on any phone or computer at serenitysketch.com/play. We are exploring other platforms for future releases."
         }
       },
       {
@@ -146,113 +127,198 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
       },
       {
         "@type": "Question",
-        "name": "When does it launch?",
+        "name": "Is it out yet?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `${game.launch}, on iPad. Get it on the App Store and start playing. Sign up above to stay updated on new content and releases.`
+          "text": "It is out now on iPhone and iPad. Get it on the App Store and start playing, or paint the Beach in your browser first. Sign up above to stay updated on new content and releases."
         }
       }
     ]
   })} />
 
-  <SiteHeader variant="home" />
+  <SiteHeader variant="home" overlay />
 
   <main id="main">
 
     <!-- ============================================================
-         1. HERO — identical structure to presskit hero.
-         Differences: eyebrow has no "Press Kit ·", lead replaced
-         with feature chips, single CTA.
+         1. HERO (sand): footage fills the screen, words sit on the sand.
+         Phone/portrait gets a tall cut, landscape a 16:9 cut; AV1 first,
+         H.264 fallback. Not shared with the presskit hero.
          ============================================================ -->
-    <section id="top" class="hero" aria-label="Hero">
-      <video class="hero-art" id="hero-video"
-        autoplay muted loop playsinline
-        preload="metadata"
-        poster="/assets/images/presskit_heroVid_still-800x450.webp"
-        data-src-desktop="/assets/vids/presskit_heroVid_loop_compressed_desktop.mp4"
-        data-src-mobile="/assets/vids/presskit_heroVid_loop_compressed_mobile.mp4">
-        <img src="/assets/images/presskit_heroVid_still-800x450.webp"
-             srcset="/assets/images/presskit_heroVid_still-600x338.webp 600w,
-                     /assets/images/presskit_heroVid_still-800x450.webp 800w,
-                     /assets/images/presskit_heroVid_still-1200x675.webp 1200w,
-                     /assets/images/presskit_heroVid_still-1920x1080.webp 1920w"
-             sizes="100vw"
-             alt="Water painting on stone, mid-evaporation">
-      </video>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="container hero-copy">
-        <p class="eyebrow">&nbsp;</p>
-        <h1 class="hero-logo">
-          <span class="visually-hidden">{game.name}: a mindful painting app</span>
-          <img
-            src="/assets/images/logos/logo-variants-serenity-sketch/grey_transparent/logo-grey_transparent-medium-640x302.webp"
-            srcset="/assets/images/logos/logo-variants-serenity-sketch/grey_transparent/logo-grey_transparent-small-320x151.webp 320w,
-                    /assets/images/logos/logo-variants-serenity-sketch/grey_transparent/logo-grey_transparent-medium-640x302.webp 640w,
-                    /assets/images/logos/logo-variants-serenity-sketch/grey_transparent/logo-grey_transparent-large-1280x605.webp 1280w"
-            sizes="(max-width: 600px) 240px, 400px"
-            alt=""
-            aria-hidden="true"
-            width="640" height="302"
-            loading="eager" fetchpriority="high">
+    <section id="top" class="hero-sand" aria-label="Hero">
+      <video class="hero-sand__video" id="hero-sand" muted loop playsinline
+        preload="auto"
+        poster="/assets/images/hero/hero_sand_phone_poster.webp"
+        aria-hidden="true"></video>
+      <script is:inline>
+        (function () {
+          var v = document.getElementById('hero-sand');
+          var wide = window.matchMedia('(min-aspect-ratio: 1/1)').matches;
+          var cut = wide ? 'desk' : 'phone';
+          v.poster = '/assets/images/hero/hero_sand_' + cut + '_poster.webp';
+          [['_av1', 'video/mp4; codecs="av01.0.05M.08"'], ['', 'video/mp4; codecs="avc1.640028"']].forEach(function (s) {
+            var el = document.createElement('source');
+            el.src = '/assets/vids/hero_sand_' + cut + s[0] + '.mp4';
+            el.type = s[1];
+            v.appendChild(el);
+          });
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            v.autoplay = true;
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+        })();
+      </script>
+      <div class="hero-sand__shade" aria-hidden="true"></div>
+      <img class="hero-sand__logo" src="/assets/images/hero/logo_light.webp" alt="" aria-hidden="true" width="320" height="151" fetchpriority="high">
+      <div class="container hero-sand__copy">
+        <h1 class="hero-sand__title">
+          <span class="visually-hidden">{game.name}, a mindful painting app. </span>
+          Paint with water.<br>Watch it fade.<br><span class="hero-sand__feel">Feel lighter.</span>
         </h1>
-        <p class="tagline">{game.tagline}</p>
-
-        <p class="platform-note">A mindful painting app. Available now on {game.platform}.</p>
-
-        <!-- Feature chips — replaces the lead paragraph from presskit -->
-        <ul class="hero-chips">
-          <li>
-            <a class="hero-chip" href="#practice">
-              <span class="hero-chip__icon-wrap"><img src="/assets/images/path-sigils/brush-small-thick.png" alt="" width="280" height="280" class="hero-chip__icon"></span>
-              <span>Paint<br>with water</span>
-            </a>
-          </li>
-          <li>
-            <a class="hero-chip" href="#guide">
-              <span class="hero-chip__icon-wrap"><img src="/assets/images/path-sigils/sigil-path-of-sanctuary-white-small.png" alt="" width="280" height="280" class="hero-chip__icon"></span>
-              <span>Follow a <br>gentle guide</span>
-            </a>
-          </li>
-          <li>
-            <a class="hero-chip" href="#journey">
-              <span class="hero-chip__icon-wrap"><img src="/assets/images/path-sigils/sigil-path-of-initiation-white-small.png" alt="" width="280" height="280" class="hero-chip__icon"></span>
-              <span>Find rest<br>in Letting Go</span>
-            </a>
-          </li>
-          <li class="hero-chip hero-chip--store">
-            <a class="app-store-badge" href={game.appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label="Download Serenity Sketch on the App Store">
-              <img src="/assets/images/app-store-badge/Download_on_the_App_Store_Badge_US-UK_RGB_blk.svg" alt="Download on the App Store" width="163" height="54">
-            </a>
-            <button type="button" class="get-app-open" id="get-app-open" aria-haspopup="dialog" aria-controls="get-app-sheet" aria-expanded="false">Get the app</button>
-          </li>
-          <li class="hero-store-note">Free to try. First two Practices included.</li>
-        </ul>
-
+        <p class="hero-sand__sub">A calming, guided creative practice.</p>
+        <div class="hero-sand__cta">
+          <a class="hero-sand__play" href="/play/?entry=hero"><svg class="hero-sand__play-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Try in browser</a>
+          <a class="hero-sand__badge" href={game.appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label="Download Serenity Sketch on the App Store">
+            <img src="/assets/images/app-store-badge/Download_on_the_App_Store_Badge_US-UK_RGB_blk.svg" alt="Download on the App Store" width="163" height="54">
+          </a>
+          <p class="hero-sand__note">Free to try. No subscription.</p>
+        </div>
       </div>
     </section>
 
-    <GetAppSheet />
+
 
     <!-- ============================================================
-         2. ABOUT
-         Condensed from presskit. Earns the trailer.
+         2. HOW A PRACTICE WORKS: three steps joined by brushed arrows.
          ============================================================ -->
-    <section id="about" class="section section-about section-about--no-rule">
-      <div class="container about-layout">
-        <div class="about-content">
-          <p class="section-eyebrow">About the App</p>
-          <h2 class="display">Paint water upon stone. Breathe. Let go.</h2>
-          <div class="prose">
-            <p class="lede"><strong>A self-care ritual where each evaporating brushstroke brings freedom and reflection. Inspired by Zen principles of impermanence and dishu, the Chinese practice of water calligraphy, you trace water on stone, watch it disappear, and release the need for permanence.</strong></p>
-            <p>
-              Most self-care apps are serious and <em>in your head</em>. Serenity Sketch is tactile and <em>in your body</em>. You're walked through each Practice by <strong>the Guide</strong>. It's a calm way to quiet your mind and loosen the grip of perfectionism, one fading stroke at a time.
-            </p>
+    <section id="how" class="section section-how" aria-labelledby="how-title">
+      <div class="container">
+        <p class="section-eyebrow">Each session</p>
+        <h2 class="display how-title" id="how-title">How a Practice works</h2>
+        <ol class="how-steps">
+          <li class="how-step">
+            <button type="button" class="how-node how-node--1" data-k="paint" aria-label="Play: paint with water"><span class="how-node__shape"><span class="how-node__face"><img src="/assets/images/hero/step_paint.webp" alt="" width="240" height="240" loading="lazy"><video src="/assets/vids/how_paint.mp4" muted loop playsinline preload="none"></video></span><span class="how-node__rim"></span></span><span class="how-node__tap" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span></button>
+            <div class="how-card"><strong>Paint with water</strong><span>Your finger is the brush. Feel your hands slow down.</span></div>
+            <div class="how-peek" style="--bp:22% 58%" aria-hidden="true"></div>
+          </li>
+          <li class="how-step">
+            <button type="button" class="how-node how-node--2" data-k="guide" aria-label="Play: hear the Guide"><span class="how-node__shape"><span class="how-node__face"><img class="how-node__sigil" src="/assets/images/path-sigils/sigil-path-of-sanctuary-white-small.png" alt="" width="58" height="58" loading="lazy"></span><span class="how-node__rim"></span></span><span class="how-node__tap" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span></button>
+            <div class="how-card how-card--b1"><strong>Follow the Guide</strong><span>"Since it all fades anyway, why not experiment?"</span></div>
+            <div class="how-peek" style="--bp:53% 24%" aria-hidden="true"></div>
+          </li>
+          <li class="how-step">
+            <button type="button" class="how-node how-node--3" data-k="fade" aria-label="Play: let it go"><span class="how-node__shape"><span class="how-node__face"><img src="/assets/images/hero/step_fade.webp" alt="" width="240" height="240" loading="lazy"></span><span class="how-node__rim"></span></span><span class="how-node__tap" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span></button>
+            <div class="how-card how-card--flip"><strong>Let it go</strong><span>Watch it fade, then a few introspective questions to close.</span></div>
+            <div class="how-peek" style="--bp:82% 62%" aria-hidden="true"></div>
+          </li>
+        </ol>
+      </div>
+      <script is:inline>
+        (function () {
+          var list = document.querySelector('.how-steps');
+          if (!list) return;
+          // load the map patch only once the steps are near the screen
+          if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { list.classList.add('is-near'); io.disconnect(); } }, { rootMargin: '400px' });
+            io.observe(list);
+          } else list.classList.add('is-near');
+          var guide;
+          list.querySelectorAll('.how-node').forEach(function (b) {
+            var li = b.closest('li'), timer;
+            function done() {
+              clearTimeout(timer);
+              li.classList.remove('is-lit'); b.classList.remove('is-on', 'is-fading'); b.setAttribute('aria-pressed', 'false');
+              var v = b.querySelector('video'); if (v) v.pause();
+              if (b.dataset.k === 'guide' && guide) guide.pause();
+            }
+            b.setAttribute('aria-pressed', 'false');
+            b.addEventListener('click', function () {
+              if (li.classList.contains('is-lit')) { done(); return; }
+              li.classList.add('is-lit'); b.setAttribute('aria-pressed', 'true');
+              var k = b.dataset.k;
+              if (k === 'paint') { var v = b.querySelector('video'); v.currentTime = 0; b.classList.add('is-on'); var p = v.play(); if (p && p.catch) p.catch(function () {}); timer = setTimeout(done, 7000); }
+              else if (k === 'guide') { guide = guide || new Audio('/assets/audio/the_guide.mp3'); guide.currentTime = 0; guide.onended = done; var q = guide.play(); if (q && q.catch) q.catch(done); }
+              else { b.classList.add('is-fading'); timer = setTimeout(done, 5200); }
+            });
+          });
+        })();
+      </script>
+    </section>
+
+    <!-- ============================================================
+         4. FEATURES — pillar layout (shared with presskit)
+         ============================================================ -->
+    <section id="features" class="section section-features">
+
+      <article class="pillar" id="practice">
+        <div class="container pillar-grid">
+          <div class="pillar-kicker">
+            <span class="pillar-num">01</span>
+            <span class="pillar-label">The practice</span>
+          </div>
+          <div class="pillar-text">
+            <h3 class="pillar-title">Painting with water: simple, timeless</h3>
+            <p>Inspired by dishu, the Chinese practice of water calligraphy, and the Zen idea that nothing lasts.</p>
+            <p>No self-judgment. No undo. No save. Just enjoying the moment.</p>
+          </div>
+          <div class="pillar-media">
+            <video autoplay muted loop playsinline preload="none"
+              data-lazy-mp4="/assets/vids/beach_loop_compressed_960x540_16-9.mp4"
+              poster="/assets/images/Painting_Resonance-600x338.webp"
+              aria-label="Painting in a sanctuary setting"></video>
           </div>
         </div>
-        <div class="about-visual sigil-medallion" aria-hidden="true">
-          <img src="/assets/images/path-sigils/sigil-path-of-home-black.png" alt="" width="256" height="256" loading="lazy">
+      </article>
+
+      <article class="pillar" id="journey">
+        <div class="container pillar-grid">
+          <div class="pillar-kicker">
+            <span class="pillar-num">02</span>
+            <span class="pillar-label">The journey</span>
+          </div>
+          <div class="pillar-text">
+            <h3 class="pillar-title">A guided journey of Letting Go</h3>
+            <p>Your journey opens with the <strong>Path of Initiation</strong>: six guided Practices through the core principles of Letting Go. Each closes with quiet, introspective questions. Complete the Path, face the Trial, and discover how it may be changing you.</p>
+          </div>
+          <figure class="map-figure">
+            <picture>
+              <source media="(max-width: 639px)" srcset="/assets/images/GameMap-mobile-600x338.webp 600w, /assets/images/GameMap-mobile-800x450.webp 800w, /assets/images/GameMap-mobile-1200x675.webp 1200w" sizes="100vw">
+              <source media="(min-width: 1024px)" srcset="/assets/images/GameMap-1200x675.webp">
+              <source media="(min-width: 640px)" srcset="/assets/images/GameMap-800x450.webp">
+              <img src="/assets/images/GameMap-600x338.webp" alt="The Journey of Letting Go map" width="600" height="338" loading="lazy">
+            </picture>
+            <figcaption>Embark upon The Journey of Letting Go, in the world of Serenity Sketch.</figcaption>
+          </figure>
+          <div class="paths-list-group">
+            <p class="paths-list__eyebrow">Other paths you may cross along the way</p>
+            <ul class="paths-list">
+              <li>
+                <img src="/assets/images/path-sigils/sigil-path-of-imperfection-black.png" alt="" width="40" height="40" loading="lazy">
+                <div><strong>Path of Imperfection</strong><span>Rediscover the beauty in imperfection.</span></div>
+              </li>
+              <li>
+                <img src="/assets/images/path-sigils/sigil-path-of-selftrust-black.png" alt="" width="40" height="40" loading="lazy">
+                <div><strong>Path of Resonance</strong><span>Listening for what moves you.</span></div>
+              </li>
+              <li>
+                <img src="/assets/images/path-sigils/sigil-path-of-childplay-black.png" alt="" width="40" height="40" loading="lazy">
+                <div><strong>Path of Child's Play</strong><span>Paint like a kid again!</span></div>
+              </li>
+              <li>
+                <img src="/assets/images/path-sigils/sigil-path-of-lineage-black.png" alt="" width="40" height="40" loading="lazy">
+                <div><strong>Path of Lineage</strong><span>The weight and the levity of precedent.</span></div>
+              </li>
+              <li class="paths-list__solo">
+                <img src="/assets/images/path-sigils/sigil-path-of-cycles-black.png" alt="" width="40" height="40" loading="lazy">
+                <div><strong>Path of Cycles</strong><span>What returns, what passes away.</span></div>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
+      </article>
+
+
     </section>
 
     <!-- ============================================================
@@ -313,101 +379,6 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
       </div>
     </aside>
 
-    <!-- ============================================================
-         4. FEATURES — pillar layout (shared with presskit)
-         ============================================================ -->
-    <section id="features" class="section section-features">
-
-      <article class="pillar" id="practice">
-        <div class="container pillar-grid">
-          <div class="pillar-kicker">
-            <span class="pillar-num">01</span>
-            <span class="pillar-label">The practice</span>
-          </div>
-          <div class="pillar-text">
-            <h3 class="pillar-title">Painting with water: simple, timeless</h3>
-            <p>Trace water on stone. Your painting evaporates. No undo. No save. No self-judgment.</p>
-          </div>
-          <div class="pillar-media">
-            <video autoplay muted loop playsinline preload="none"
-              data-lazy-mp4="/assets/vids/beach_loop_compressed_960x540_16-9.mp4"
-              poster="/assets/images/Painting_Resonance-600x338.webp"
-              aria-label="Painting in a sanctuary setting"></video>
-          </div>
-        </div>
-      </article>
-
-      <article class="pillar" id="journey">
-        <div class="container pillar-grid">
-          <div class="pillar-kicker">
-            <span class="pillar-num">02</span>
-            <span class="pillar-label">The journey</span>
-          </div>
-          <div class="pillar-text">
-            <h3 class="pillar-title">A guided journey of Letting Go</h3>
-            <p>Your journey opens with the <strong>Path of Initiation</strong>: six guided Practices through the core principles of Letting Go. Each closes with quiet, introspective questions. Complete the Path, face the Trial, and discover how it may be changing you.</p>
-          </div>
-          <figure class="map-figure">
-            <picture>
-              <source media="(max-width: 639px)" srcset="/assets/images/GameMap-mobile-600x338.webp 600w, /assets/images/GameMap-mobile-800x450.webp 800w, /assets/images/GameMap-mobile-1200x675.webp 1200w" sizes="100vw">
-              <source media="(min-width: 1024px)" srcset="/assets/images/GameMap-1200x675.webp">
-              <source media="(min-width: 640px)" srcset="/assets/images/GameMap-800x450.webp">
-              <img src="/assets/images/GameMap-600x338.webp" alt="The Journey of Letting Go map" width="600" height="338" loading="lazy">
-            </picture>
-            <figcaption>Embark upon The Journey of Letting Go, in the world of Serenity Sketch.</figcaption>
-          </figure>
-          <div class="paths-list-group">
-            <p class="paths-list__eyebrow">Other paths you may cross along the way</p>
-            <ul class="paths-list">
-              <li>
-                <img src="/assets/images/path-sigils/sigil-path-of-imperfection-black.png" alt="" width="40" height="40" loading="lazy">
-                <div><strong>Path of Imperfection</strong><span>Rediscover the beauty in imperfection.</span></div>
-              </li>
-              <li>
-                <img src="/assets/images/path-sigils/sigil-path-of-selftrust-black.png" alt="" width="40" height="40" loading="lazy">
-                <div><strong>Path of Resonance</strong><span>Listening for what moves you.</span></div>
-              </li>
-              <li>
-                <img src="/assets/images/path-sigils/sigil-path-of-childplay-black.png" alt="" width="40" height="40" loading="lazy">
-                <div><strong>Path of Child's Play</strong><span>Paint like a kid again!</span></div>
-              </li>
-              <li>
-                <img src="/assets/images/path-sigils/sigil-path-of-lineage-black.png" alt="" width="40" height="40" loading="lazy">
-                <div><strong>Path of Lineage</strong><span>The weight and the levity of precedent.</span></div>
-              </li>
-              <li class="paths-list__solo">
-                <img src="/assets/images/path-sigils/sigil-path-of-cycles-black.png" alt="" width="40" height="40" loading="lazy">
-                <div><strong>Path of Cycles</strong><span>What returns, what passes away.</span></div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <article class="pillar" id="guide">
-        <div class="container pillar-grid">
-          <div class="pillar-kicker">
-            <span class="pillar-num">03</span>
-            <span class="pillar-label">The guide</span>
-          </div>
-          <div class="pillar-text">
-            <h3 class="pillar-title">Someone walks with you</h3>
-            <p>A warm, unpretentious voice who invites you to experiment, reflect, and play, then gets out of the way once you find your flow.</p>
-          </div>
-          <div class="pillar-media">
-            <blockquote class="audio-quote">
-              <p>"Since it all fades anyway, why not experiment?"</p>
-            </blockquote>
-            <audio controls preload="none" playsinline class="audio-player"
-              data-lazy-audio="/assets/audio/the_guide.mp3"
-              aria-label="Clip from the Guide">
-              Your browser does not support audio playback.
-            </audio>
-          </div>
-        </div>
-      </article>
-
-    </section>
 
     <!-- ============================================================
          6. SIGNUP (primary)
@@ -496,69 +467,69 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
       <div class="container">
         <p class="section-eyebrow">Questions</p>
         <h2 class="display">Frequently asked</h2>
-        <dl class="faq-list">
+        <div class="faq-list">
 
-          <div class="faq-item">
-            <dt>Who is making this?</dt>
-            <dd>Serenity Sketch is made by <a href={game.studioUrl}>Copper Coin</a>, a solo indie studio in the Netherlands, founded by Joshua Veit with a trusted circle of freelance collaborators for art, music, programming, and voice.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>Who is making this?</summary>
+            <div class="faq-answer">Serenity Sketch is made by <a href={game.studioUrl}>Copper Coin</a>, a solo indie studio in the Netherlands, founded by Joshua Veit with a trusted circle of freelance collaborators for art, music, programming, and voice.</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>Is this a self-care app, or a game?</dt>
-            <dd>Why not both! It has the structure of a game: a Journey through an abstract world, with immersive environments and sounds. It never demands that you sit still in silence. It just invites you to slow down and paint.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>Is this a self-care app, or a game?</summary>
+            <div class="faq-answer">Why not both! It has the structure of a game: a Journey through an abstract world, with immersive environments and sounds. It never demands that you sit still in silence. It just invites you to slow down and paint.</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>I can't draw. Is this for me?</dt>
-            <dd>Yes, it's made for you! The whole experience is built around embracing imperfection, and a beginner's mindset. Your painting evaporates after all, so what is there to judge? Many early players arrive feeling "I'm not an artist", and leave feeling otherwise. More on that in <a href="/blog/liberate-to-create/">Liberate to Create</a>.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>I can't draw. Is this for me?</summary>
+            <div class="faq-answer">Yes, it's made for you! The whole experience is built around embracing imperfection, and a beginner's mindset. Your painting evaporates after all, so what is there to judge? Many early players arrive feeling "I'm not an artist", and leave feeling otherwise. More on that in <a href="/blog/liberate-to-create/">Liberate to Create</a>.</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>Is it like a Buddha Board?</dt>
-            <dd>A little, yes! You paint with water and watch it fade, just like on a Buddha Board. On top of that, a gentle Guide walks you through each Practice: copy a mysterious Glyph, paint along to echoing music, or fill a blank canvas. Each session closes with a few quiet questions.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>Is it like a Buddha Board?</summary>
+            <div class="faq-answer">A little, yes! You paint with water and watch it fade, just like on a Buddha Board. On top of that, a gentle Guide walks you through each Practice: copy a mysterious Glyph, paint along to echoing music, or fill a blank canvas. Each session closes with a few quiet questions.</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>Can it help me let go of perfectionism?</dt>
-            <dd>That's the heart of it. Every stroke evaporates within moments, so there is no undo, no save, and nothing to fix. You paint, it fades, you paint again. Spending time with something you can't keep is a gentle way to stop judging every line. More in <a href="/blog/why-i-made-this/">Why I made Serenity Sketch</a>.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>Can it help me let go of perfectionism?</summary>
+            <div class="faq-answer">That's the heart of it. Every stroke evaporates within moments, so there is no undo, no save, and nothing to fix. You paint, it fades, you paint again. Spending time with something you can't keep is a gentle way to stop judging every line. More in <a href="/blog/why-i-made-this/">Why I made Serenity Sketch</a>.</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>Is this art therapy?</dt>
-            <dd>No, and we want to be honest about that. Art therapy happens with a trained therapist. Serenity Sketch is a calm creative practice: a quiet thing to do with your hands, with a gentle Guide and no right or wrong result. <a href="https://www.instagram.com/p/DexIcF6Gr8_/" target="_blank" rel="noopener noreferrer">Kelly Jacobs</a> and <a href="https://www.instagram.com/p/DFp14CnST5Q/" target="_blank" rel="noopener noreferrer">Thirst For Art</a> explain the difference well. If you need support, please reach out to a professional.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>Is this art therapy?</summary>
+            <div class="faq-answer">No, and we want to be honest about that. Art therapy happens with a trained therapist. Serenity Sketch is a calm creative practice: a quiet thing to do with your hands, with a gentle Guide and no right or wrong result. <a href="https://www.instagram.com/p/DexIcF6Gr8_/" target="_blank" rel="noopener noreferrer">Kelly Jacobs</a> and <a href="https://www.instagram.com/p/DFp14CnST5Q/" target="_blank" rel="noopener noreferrer">Thirst For Art</a> explain the difference well. If you need support, please reach out to a professional.</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>What if I've never played a video game?</dt>
-            <dd>We designed Serenity Sketch to be approachable and intuitive. No gaming experience required!</dd>
-          </div>
+          <details class="faq-item">
+            <summary>What if I've never played a video game?</summary>
+            <div class="faq-answer">We designed Serenity Sketch to be approachable and intuitive. No gaming experience required!</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>Something to do instead of scrolling at night?</dt>
-            <dd>Yes, and we know, it's still a screen! But there is no feed here. You paint slow strokes of water on stone and watch them fade, and the session ends with a few quiet questions instead of one more video. A gentler way to close the day than doomscrolling.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>Something to do instead of scrolling at night?</summary>
+            <div class="faq-answer">Yes, and we know, it's still a screen! But there is no feed here. You paint slow strokes of water on stone and watch them fade, and the session ends with a few quiet questions instead of one more video. A gentler way to close the day than doomscrolling.</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>Can I play for free? How much does it cost?</dt>
-            <dd>The first two Practices are free. To unlock the rest, it is a one-time payment of €4.99 (or your local currency equivalent). That gets you the full Path of Initiation, the Trial of Initiation, and your Home Sanctuary.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>Can I play for free? How much does it cost?</summary>
+            <div class="faq-answer">The first two Practices are free. To unlock the rest, it is a one-time payment of €4.99 (or your local currency equivalent). That gets you the full Path of Initiation, the Trial of Initiation, and your Home Sanctuary.</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>What device do I need?</dt>
-            <dd>An iPad, with Apple Pencil or your finger. We are exploring other platforms for future releases.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>What device do I need?</summary>
+            <div class="faq-answer">An iPhone or iPad, with your finger or Apple Pencil. No iPhone or iPad? <a href="/play/?entry=faq">Paint the Beach in your browser</a>, on any phone or computer. We are exploring other platforms for future releases.</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>Will there be more content after launch?</dt>
-            <dd>We would love to make more Paths! The Path of Initiation introduces you to intersections with other Paths, which we hope will become future content. Whether we do depends entirely on how the App lands. If you want to see more, it helps us immensely if you buy the App, and leave a review in the App Store.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>Will there be more content after launch?</summary>
+            <div class="faq-answer">We would love to make more Paths! The Path of Initiation introduces you to intersections with other Paths, which we hope will become future content. Whether we do depends entirely on how the App lands. If you want to see more, it helps us immensely if you buy the App, and leave a review in the App Store.</div>
+          </details>
 
-          <div class="faq-item">
-            <dt>When does it launch?</dt>
-            <dd>{game.launch}, on iPad. <a href={game.appStoreUrl} target="_blank" rel="noreferrer">Get it on the App Store</a> and start playing. Sign up above to stay updated on new content and releases.</dd>
-          </div>
+          <details class="faq-item">
+            <summary>Is it out yet?</summary>
+            <div class="faq-answer">It is out now on iPhone and iPad. <a href={game.appStoreUrl} target="_blank" rel="noreferrer">Get it on the App Store</a> and start playing, or <a href="/play/?entry=faq">paint the Beach in your browser</a> first. Sign up above to stay updated on new content and releases.</div>
+          </details>
 
-        </dl>
+        </div>
       </div>
     </section>
 
@@ -597,6 +568,179 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
   <script src="/scripts/main.js" is:inline></script>
 
   <style>
+
+
+    /* ---------------- HOW A PRACTICE WORKS ---------------- */
+    .how-title { margin-bottom: 1.5rem; }
+    .how-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+    .how-step { position: relative; display: grid; grid-template-columns: 112px 1fr; gap: 0.9rem; align-items: center; }
+    /* the button: a map node (white hand-drawn rim), photo clipped inside; each one tilted differently */
+    .how-node { position: relative; width: 112px; height: 84px; padding: 0; border: 0; background: none; cursor: pointer; }
+    .how-node__shape { position: absolute; inset: 0; display: block; transition: transform 250ms var(--ease), filter 250ms var(--ease); }
+    .how-node--1 .how-node__shape { transform: rotate(-6deg); }
+    .how-node--2 .how-node__shape { transform: rotate(5deg) scale(0.95); }
+    .how-node--3 .how-node__shape { transform: scaleX(-1) rotate(-3deg) scale(1.05); }
+    .how-node:hover .how-node__shape, .how-node:focus-visible .how-node__shape { filter: drop-shadow(0 0 6px rgba(222, 184, 110, 0.9)); }
+    .how-node:focus-visible { outline: none; }
+    .how-node__face { position: absolute; inset: 0; overflow: hidden; background: var(--ink); -webkit-mask: url(/assets/images/hero/node_mask.png) center/100% 100% no-repeat; mask: url(/assets/images/hero/node_mask.png) center/100% 100% no-repeat; }
+    .how-node__face img, .how-node__face video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .how-node--3 .how-node__face img { transform: scaleX(-1); }
+    .how-node__face video { opacity: 0; transition: opacity 400ms; }
+    .how-node.is-on .how-node__face video { opacity: 1; }
+    .how-node.is-fading .how-node__face img { opacity: 0.18; filter: saturate(0.4); transition: opacity 3.2s ease-in, filter 3.2s; }
+    .how-node__face .how-node__sigil { width: 46px; height: 46px; inset: auto; left: 50%; top: 50%; object-fit: contain; transform: translate(-50%, -54%) rotate(-7deg); }
+    .how-node__rim { position: absolute; inset: 0; background: url(/assets/images/hero/node_frame.png) center/100% 100% no-repeat; filter: drop-shadow(0 1px 2px rgba(74, 50, 34, 0.55)); }
+    .how-node__tap { position: absolute; right: 2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: linear-gradient(rgba(222, 184, 110, 0.9), rgba(222, 184, 110, 0.9)), url(/assets/images/hero/gold.webp) center/cover; box-shadow: 0 1px 3px rgba(40, 30, 22, 0.4); }
+    /* text on a sand swab */
+    .how-card { position: relative; isolation: isolate; justify-self: start; padding: 0.7rem 1.2rem 0.8rem 1.35rem; transition: opacity 600ms; }
+    .how-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(226, 213, 195, 0.8); -webkit-mask: url(/assets/images/hero/swab_05.webp) center/100% 100% no-repeat; mask: url(/assets/images/hero/swab_05.webp) center/100% 100% no-repeat; }
+    .how-card--b1::before { -webkit-mask-image: url(/assets/images/hero/swab_03.webp); mask-image: url(/assets/images/hero/swab_03.webp); }
+    .how-card--flip::before { transform: scaleX(-1); }
+    .how-card strong { display: block; font-size: 1.2rem; line-height: 1.2; color: var(--ink); }
+    .how-card span { display: block; color: var(--ink-soft); line-height: 1.38; }
+    /* tap: the words step aside and a lantern-lit patch of the map shows in their place */
+    .how-peek { position: absolute; left: 120px; right: -20px; top: 50%; height: 170px; margin-top: -85px; pointer-events: none; opacity: 0; transform: scale(0.6); transition: opacity 700ms, transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1); -webkit-mask: radial-gradient(closest-side, #000 45%, rgba(0, 0, 0, 0.45) 72%, transparent 100%); mask: radial-gradient(closest-side, #000 45%, rgba(0, 0, 0, 0.45) 72%, transparent 100%); }
+    .how-steps.is-near .how-peek { background: url(/assets/images/hero/map_peek.webp) var(--bp) / 900px auto no-repeat; }
+    .how-step.is-lit .how-card { opacity: 0; }
+    .how-step.is-lit .how-peek { opacity: 1; transform: scale(1); }
+    @media (min-width: 760px) {
+      .how-steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+      .how-step { grid-template-columns: 1fr; justify-items: start; align-content: start; gap: 1rem; min-height: 230px; }
+      .how-node { width: 132px; height: 98px; }
+      .how-peek { left: -20px; right: -20px; top: auto; bottom: -40px; height: 190px; margin: 0; }
+      .how-steps.is-near .how-peek { background-size: 1100px auto; }
+    }
+
+    /* ---------------- HERO (sand) ---------------- */
+    .hero-sand {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      /* phone: stop short of the full screen so the paper below peeks in and invites a scroll */
+      min-height: max(600px, min(92svh, 940px));
+      display: flex;
+      align-items: flex-end;
+      background: #866E59;
+      color: #fff;
+      padding: 0 0 clamp(1.5rem, 6svh, 3rem);
+    }
+    .hero-sand__video {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 0;
+    }
+    .hero-sand__shade {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(transparent 50%, rgba(40, 30, 22, 0.18) 70%, rgba(40, 30, 22, 0.25) 100%);
+      pointer-events: none;
+    }
+    .hero-sand__logo {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      left: 1.25rem;
+      height: 47px;
+      width: auto;
+    }
+    .hero-sand__copy { position: relative; }
+    .hero-sand__title {
+      margin: 0;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: clamp(2.15rem, 9vw, 2.4rem);
+      line-height: 1.03;
+      letter-spacing: -0.01em;
+      color: #fff;
+      text-shadow: 0 1px 10px rgba(40, 30, 22, 0.45);
+    }
+    .hero-sand__feel {
+      position: relative;
+      isolation: isolate;
+      display: inline-block;
+      margin: 0.12em 0 0 -0.3em;
+      padding: 0.04em 0.5em 0.1em 0.3em;
+      color: var(--ink);
+      text-shadow: none;
+      animation: feel-letters 7s ease-in-out infinite;
+    }
+    /* only the letters fade and return; the gold swab stays */
+    @keyframes feel-letters {
+      0%, 50%, 100% { color: #2A211A; text-shadow: 0 0 0 rgba(42, 33, 26, 0); }
+      66%, 78% { color: rgba(42, 33, 26, 0.45); text-shadow: 0 0 3px rgba(42, 33, 26, 0.35); }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-sand__feel { animation: none; } }
+    .hero-sand__feel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(rgba(222, 184, 110, 0.85), rgba(222, 184, 110, 0.85)), url(/assets/images/hero/gold.webp) center/cover;
+      -webkit-mask: url(/assets/images/hero/swab_03.webp) center/100% 100% no-repeat;
+      mask: url(/assets/images/hero/swab_03.webp) center/100% 100% no-repeat;
+    }
+    .hero-sand__sub {
+      margin: 0.65rem 0 1.1rem;
+      max-width: 31ch;
+      font-size: 1.06rem;
+      line-height: 1.38;
+      color: #fff;
+      text-shadow: 0 1px 6px rgba(40, 30, 22, 0.5);
+    }
+    .hero-sand__cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 0.9rem;
+    }
+    .hero-sand__play {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      min-height: 50px;
+      padding: 0 1.6rem;
+      color: #F6EFE3;
+      font-weight: 600;
+      font-size: 1.02rem;
+      white-space: nowrap;
+      text-decoration: none;
+      gap: 0.55rem;
+    }
+    .hero-sand__play-icon { flex: none; }
+    /* when the App Store badge sits beside it, match the badge's width (150px at 50px tall) */
+    html:not([data-device="android"]) .hero-sand__play { width: 150px; padding: 0; justify-content: center; gap: 0.45rem; }
+    .hero-sand__note { flex-basis: 100%; }
+    /* solid dark button, a pair with the App Store badge; gold stays the headline's accent */
+    .hero-sand__play::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #2A211A; border-radius: 10px; }
+    .hero-sand__play:hover,
+    .hero-sand__play:focus-visible { color: #F6EFE3; filter: brightness(1.25); }
+    .hero-sand__badge { display: block; line-height: 0; }
+    .hero-sand__badge img { height: 50px; width: auto; }
+    .hero-sand__note {
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #fff;
+      text-shadow: 0 1px 6px rgba(40, 30, 22, 0.5);
+    }
+    @media (min-width: 760px) {
+      .hero-sand__shade { background: linear-gradient(90deg, rgba(40, 30, 22, 0.38) 0, rgba(40, 30, 22, 0.18) 30%, transparent 48%), linear-gradient(transparent 55%, rgba(40, 30, 22, 0.2) 100%); }
+      .hero-sand__logo { top: 14px; left: max(1.25rem, calc((100% - var(--container)) / 2)); height: 57px; }
+      .hero-sand { min-height: clamp(560px, min(100svh, 56.25vw), 900px); padding-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+      .hero-sand__video { object-position: 50% 0; }
+      .hero-sand__title { font-size: clamp(2.8rem, 4.6vw, 4rem); }
+      .hero-sand__sub { font-size: 1.2rem; }
+      .hero-sand__copy { max-width: var(--container); }
+      .hero-sand__copy > * { max-width: 34rem; }
+      .hero-sand__copy > .hero-sand__sub { max-width: 30ch; }
+    }
+
     /* ----------------------------------------------------------------
        LANDING PAGE — additional styles only
        Hero chips now live in main.css (shared with presskit).
@@ -674,31 +818,32 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
       transform: scale(1.13, 1.13);
       transform-origin: center;
     }
-    .get-app-open {
+    .hero-chip--store { background: rgba(255, 255, 255, 0.22); }
+    .hero-chip--badge { background: rgba(255, 255, 255, 0.12); }
+    .hero-chip--badge::after { content: none; }
+    .hero-play {
+      display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
       height: 100%;
-      margin: 0;
       padding: 0.45rem 0.5rem;
-      border: 0;
       border-radius: inherit;
-      background: transparent;
       color: var(--paper);
       font-family: var(--sans);
-      font-size: 0.875rem;
+      font-size: 1rem;
       font-weight: 600;
       letter-spacing: 0.01em;
       line-height: 1.2;
       white-space: nowrap;
-      cursor: pointer;
+      text-decoration: none;
     }
-    .hero-chip--store:has(.get-app-open:hover),
-    .hero-chip--store:has(.get-app-open:focus-visible) {
-      background: rgba(255, 255, 255, 0.3);
+    .hero-chip--store:has(.hero-play:hover),
+    .hero-chip--store:has(.hero-play:focus-visible) {
+      background: rgba(255, 255, 255, 0.32);
     }
-    .get-app-open:hover,
-    .get-app-open:focus-visible {
+    .hero-play:hover,
+    .hero-play:focus-visible {
       color: var(--paper);
     }
     .hero-store-note {
@@ -707,8 +852,8 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
       padding: 0;
       background: none;
       border-radius: 0;
-      grid-column: 1 / -1;
-      justify-self: stretch;
+      align-items: center;
+      justify-content: flex-end;
       text-align: right;
       font-size: 0.75rem;
       font-weight: 500;
@@ -824,29 +969,58 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
 
     .faq-item {
       border-top: 1px solid var(--c-rule, #e0d8ce);
-      padding: 1.5rem 0;
     }
 
     .faq-item:last-child {
       border-bottom: 1px solid var(--c-rule, #e0d8ce);
     }
 
-    .faq-item dt {
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 0;
       font-family: var(--serif);
       font-size: 1.0625rem;
       font-weight: 400;
-      margin-bottom: 0.5rem;
+      cursor: pointer;
+      list-style: none;
     }
 
-    .faq-item dd {
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Plus that turns into a minus when open */
+    .faq-item summary::after {
+      content: "+";
+      flex: none;
+      width: 1.5rem;
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--copper);
+    }
+
+    .faq-item[open] summary::after {
+      content: "\2212";
+    }
+
+    .faq-item summary:hover {
+      color: var(--copper-deep);
+    }
+
+    .faq-answer {
+      margin: 0 0 1.25rem;
       color: var(--c-text-secondary, #6b5e52);
       line-height: 1.65;
-      margin-inline-start: 0;
       padding-left: 12px;
       border-left: 4px solid var(--rule);
     }
 
-    .faq-item dd a {
+    .faq-answer a {
       color: inherit;
       text-decoration: underline;
     }

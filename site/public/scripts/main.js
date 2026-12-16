@@ -17,10 +17,10 @@ const getStickyOffset = () => {
  window.addEventListener('scroll', onScroll, { passive: true });
  onScroll();
  const heroPosters = {
- 1920: 'assets/images/presskit_heroVid_still-1920x1080.webp',
- 1200: 'assets/images/presskit_heroVid_still-1200x675.webp',
- 800: 'assets/images/presskit_heroVid_still-800x450.webp',
- 600: 'assets/images/presskit_heroVid_still-600x338.webp'
+ 1920: 'assets/images/hero_beach_still-1920x1080.webp',
+ 1200: 'assets/images/hero_beach_still-1200x675.webp',
+ 800: 'assets/images/hero_beach_still-800x450.webp',
+ 600: 'assets/images/hero_beach_still-600x338.webp'
  };
  const pickHeroPoster = () => {
  const heroVideo = document.getElementById('hero-video');

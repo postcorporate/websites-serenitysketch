@@ -15,16 +15,16 @@ import game from '../../../../shared/game.json';
       <video class="hero-art" id="hero-video"
         autoplay muted loop playsinline
         preload="metadata"
-        poster="/assets/images/presskit_heroVid_still-800x450.webp"
-        data-src-desktop="/assets/vids/presskit_heroVid_loop_compressed_desktop.mp4"
-        data-src-mobile="/assets/vids/presskit_heroVid_loop_compressed_mobile.mp4">
-        <img src="/assets/images/presskit_heroVid_still-800x450.webp"
-             srcset="/assets/images/presskit_heroVid_still-600x338.webp 600w,
-                     /assets/images/presskit_heroVid_still-800x450.webp 800w,
-                     /assets/images/presskit_heroVid_still-1200x675.webp 1200w,
-                     /assets/images/presskit_heroVid_still-1920x1080.webp 1920w"
+        poster="/assets/images/hero_beach_still-800x450.webp"
+        data-src-desktop="/assets/vids/hero_beach_loop_desktop.mp4"
+        data-src-mobile="/assets/vids/hero_beach_loop_mobile.mp4">
+        <img src="/assets/images/hero_beach_still-800x450.webp"
+             srcset="/assets/images/hero_beach_still-600x338.webp 600w,
+                     /assets/images/hero_beach_still-800x450.webp 800w,
+                     /assets/images/hero_beach_still-1200x675.webp 1200w,
+                     /assets/images/hero_beach_still-1920x1080.webp 1920w"
              sizes="100vw"
-             alt="Water painting on stone, mid-evaporation, in a serene natural setting">
+             alt="Water drawing on a beach stone, fading as the day turns to night">
       </video>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-copy">
@@ -484,10 +484,14 @@ import game from '../../../../shared/game.json';
     <div class="container">
       <div class="footer-wrap">
         <p class="footer-brand">© 2026 <a href={game.studioUrl}>{game.developer}</a> · <a href="/">{game.name}</a></p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://www.coppercoin.nl/data-privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a>
+          <a href="https://www.coppercoin.nl/terms-of-service" target="_blank" rel="noopener noreferrer">Terms</a>
+        </nav>
         <p class="footer-note">Last updated {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
       </div>
       <p class="legal-attribution">
-        Apple and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.
+        Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.
       </p>
     </div>
   </footer>

@@ -39,7 +39,7 @@ jobs:
         working-directory: site
 
       # Web demo -> /play/. The demo source stays in its private repo; only the build reaches Pages.
-      # site/demo-version.txt pins the demo commit (full hash). How to update: see
+      # site/demo-version.txt pins the demo commit (full hash); deploy-website.ps1 sets it to the demo's main. See
       # 4 - serenitysketch-web/AgentReference/web-demo-deploy.md in the private Marketing repo.
       - name: Read pinned web demo commit
         id: demo
