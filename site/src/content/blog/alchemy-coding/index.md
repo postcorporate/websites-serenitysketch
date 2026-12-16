@@ -43,7 +43,7 @@ For me, right now, that means getting really good at working with Claude Code an
 
 It also means caring about the result. I want you to pick up one of my games and *feel* that a person made it. That someone sweated the details and made some weird, specific choices along the way.
 
-The tools can bring the bones. I want to bring the life.
+The tools can bring the bones. I want to bring the life.[^2]
 
 ## Where humans still matter
 
@@ -75,3 +75,5 @@ Curious what that looks like in practice? *Serenity Sketch* is where I started.
 </div>
 
 [^1]: Full disclosure: "alchemy coding" is a working title. I'm still toying with a few others, like alchemy crafting, alchemy creating, or alchemy game dev. I'm not strictly coding, after all, and you don't need to be a coder to work this way either. But I wanted to put it down on paper anyway, as a line in the sand.
+
+[^2]: And here's the way more humorous version of how I imagine myself working as an alchemy coder: Paul Rudd in Celery Man ([the original sketch](https://www.youtube.com/watch?v=a8K6QUPmv8Q), and [the meme it became](https://knowyourmeme.com/memes/celery-man)). "Computer, load up Celery Man please." :)
