@@ -578,8 +578,9 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
     .how-node { position: relative; width: 132px; height: 112px; padding: 0; border: 0; background: none; cursor: pointer; }
     .how-node__shape { position: absolute; inset: 0; display: block; transition: transform 250ms var(--ease), filter 250ms var(--ease); }
     .how-node--1 .how-node__shape { transform: rotate(-6deg); }
-    .how-node--2 .how-node__shape { transform: rotate(5deg) scale(0.95); }
-    .how-node--3 .how-node__shape { transform: scaleX(-1) rotate(-3deg) scale(1.05); }
+    /* size via inset, not scale(): iOS WebKit draws faint dotted edges around a fractionally scaled masked layer */
+    .how-node--2 .how-node__shape { inset: 2.5%; transform: rotate(5deg); }
+    .how-node--3 .how-node__shape { inset: -2.5%; transform: scaleX(-1) rotate(-3deg); }
     .how-node:hover .how-node__shape, .how-node:focus-visible .how-node__shape { filter: drop-shadow(0 0 6px rgba(222, 184, 110, 0.9)); }
     .how-node:focus-visible { outline: none; }
     .how-node__face { position: absolute; inset: 0; overflow: hidden; background: var(--ink); -webkit-mask: url(/assets/images/hero/node_mask.png) center/100% 100% no-repeat; mask: url(/assets/images/hero/node_mask.png) center/100% 100% no-repeat; }
