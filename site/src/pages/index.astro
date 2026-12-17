@@ -148,17 +148,17 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
     <section id="top" class="hero-sand" aria-label="Hero">
       <video class="hero-sand__video" id="hero-sand" muted loop playsinline
         preload="auto"
-        poster="/assets/images/hero/hero_sand_phone_poster.webp?v=20261216f"
+        poster="/assets/images/hero/hero_sand_phone_poster.webp?v=20261217a"
         aria-hidden="true"></video>
       <script is:inline>
         (function () {
           var v = document.getElementById('hero-sand');
           var wide = window.matchMedia('(min-aspect-ratio: 1/1)').matches;
           var cut = wide ? 'desk' : window.matchMedia('(min-width: 760px)').matches ? 'tab' : 'phone';
-          v.poster = '/assets/images/hero/hero_sand_' + cut + '_poster.webp?v=20261216f';
+          v.poster = '/assets/images/hero/hero_sand_' + cut + '_poster.webp?v=20261217a';
           [['_av1', 'video/mp4; codecs="av01.0.05M.08"'], ['', 'video/mp4; codecs="avc1.640028"']].forEach(function (s) {
             var el = document.createElement('source');
-            el.src = '/assets/vids/hero_sand_' + cut + s[0] + '.mp4?v=20261216f'; // bump when the loop is re-rendered
+            el.src = '/assets/vids/hero_sand_' + cut + s[0] + '.mp4?v=20261217a'; // bump when the loop is re-rendered
             el.type = s[1];
             v.appendChild(el);
           });
