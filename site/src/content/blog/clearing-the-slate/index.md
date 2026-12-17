@@ -4,8 +4,8 @@ description: "WIP post: I hit Pause on my career, to re-orient. It led me to mak
 pubDate: 2026-09-15
 category: "Founder's Path"
 tags: ["meditation", "creative process", "leaving finance"]
-heroImage: "./Painting_Lineage-1200x675.webp"
-heroImageAlt: "A large stone marked with an intricate layered water-paint pattern of interlocking squares and stars, the Path of Lineage sigil glowing gold in the corner. Brushes rest to the left; a small glowing bell sits to the right."
+heroImage: "./Beach_Flower-1200x675.webp"
+heroImageAlt: "A large flat stone on a sandy beach, painted with a water-drawn flower whose petals radiate outward. A brush rests on a stone to the left, pink flowers and a silver bell sit nearby, and the sea laps at the shore behind."
 teaser: true
 draft: false
 ---
