@@ -7,14 +7,14 @@ import {
   CATEGORY_LEADS,
   CATEGORY_META_DESCRIPTIONS,
   categorySlug,
-  getPublishedPosts,
+  getListedPosts,
 } from '../../../lib/blog';
 import type { BlogCategory } from '../../../lib/blog';
 
 // Only categories with at least one published post get a page, so an empty
 // category never ships as a thin, unlinked page in the sitemap.
 export async function getStaticPaths() {
-  const allPosts = await getPublishedPosts();
+  const allPosts = await getListedPosts();
   return BLOG_CATEGORIES.map((category) => ({
     params: { category: categorySlug(category) },
     props: { category, posts: allPosts.filter((post) => post.data.category === category) },
@@ -23,7 +23,7 @@ export async function getStaticPaths() {
 
 interface Props {
   category: BlogCategory;
-  posts: Awaited<ReturnType<typeof getPublishedPosts>>;
+  posts: Awaited<ReturnType<typeof getListedPosts>>;
 }
 
 const { category, posts } = Astro.props;

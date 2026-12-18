@@ -4,9 +4,9 @@ import PostList from '../components/PostList.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import game from '../../../shared/game.json';
-import { getPublishedPosts } from '../lib/blog';
+import { getListedPosts } from '../lib/blog';
 
-const latestPosts = (await getPublishedPosts()).slice(0, 3);
+const latestPosts = (await getListedPosts()).slice(0, 3);
 ---
 
 <Main

@@ -9,6 +9,7 @@ heroImage: "./hero-alchemy-coding.webp"
 heroImageAlt: "The First Glyph, an eight-pointed star inside a square, painted in water on a mossy stone in Serenity Sketch and already starting to evaporate. The gold glyph it copies glows in the corner."
 teaser: true
 draft: false
+unlisted: true
 ---
 
 ## Base metals

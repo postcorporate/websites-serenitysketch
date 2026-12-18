@@ -17,6 +17,8 @@ const blog = defineCollection({
     // WIP/teaser posts skip the standard "live on iPad" blurb.
     teaser: z.boolean().default(false),
     draft: z.boolean().default(false),
+    // Live at its URL (and in the sitemap) but left out of the blog list, category pages, homepage and related links.
+    unlisted: z.boolean().default(false),
   }),
 });
 

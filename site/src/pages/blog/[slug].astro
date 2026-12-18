@@ -14,7 +14,7 @@ const { post, posts } = Astro.props;
 const { Content } = await post.render();
 
 const relatedPosts = posts
-  .filter((entry) => entry.slug !== post.slug && entry.data.category === post.data.category)
+  .filter((entry) => !entry.data.unlisted && entry.slug !== post.slug && entry.data.category === post.data.category)
   .map((entry) => ({ slug: entry.slug, title: entry.data.title }));
 ---
 

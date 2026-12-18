@@ -45,6 +45,11 @@ export async function getPublishedPosts(): Promise<CollectionEntry<'blog'>[]> {
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
+/** Published posts minus unlisted ones: for lists, category pages, the homepage and related links. */
+export async function getListedPosts(): Promise<CollectionEntry<'blog'>[]> {
+  return (await getPublishedPosts()).filter((post) => !post.data.unlisted);
+}
+
 export function categorySlug(category: string): string {
   return SLUG_BY_CATEGORY[category as BlogCategory] ?? slugify(category);
 }
